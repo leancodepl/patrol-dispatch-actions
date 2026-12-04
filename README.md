@@ -33,9 +33,9 @@ jobs:
 
 ### An iOS build
 
-While the `marathon` feature flag is on for your team, Patrol Dispatch keeps iOS builds too. Add
-a job on `macos-latest` beside the Android one, in the same `patrol-dispatch-build.yml`, since the
-job authenticates as that workflow. Pass it the same dart-defines as the Android job.
+Once iOS builds are enabled for your team, Patrol Dispatch keeps them too. Add a job on
+`macos-latest` beside the Android one, in the same `patrol-dispatch-build.yml`, since the job
+authenticates as that workflow. Pass it the same dart-defines as the Android job.
 
 ```yaml
 jobs:
