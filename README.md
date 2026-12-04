@@ -31,6 +31,43 @@ jobs:
 
 [`action.yml`](create-build/action.yml) describes the inputs.
 
+### An iOS build
+
+While the `marathon` feature flag is on for your team, Patrol Dispatch keeps iOS builds too. Add
+a job on `macos-latest` beside the Android one, in the same `patrol-dispatch-build.yml`, since the
+job authenticates as that workflow. Pass it the same dart-defines as the Android job.
+
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # The Android job above.
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Your toolchain steps: Flutter and `flutter pub get`.
+      - uses: leancodepl/patrol-dispatch-actions/create-build@v0
+        with:
+          platform: ios
+```
+
+The iOS build also needs:
+
+- `PATROL_INTEGRATION_TEST_IOS_RUNNER(RunnerUITests)` in `ios/RunnerUITests/RunnerUITests.m`.
+  Build-time test discovery is not supported on iOS, so the build refuses its static runner.
+- For a flavored app, `patrol.ios.flavor` or `patrol.flavor` in `pubspec.yaml`.
+- On CocoaPods, a committed `ios/Podfile.lock` that the job's `pod install` leaves unchanged. The
+  upload refuses a build whose `ios/` differs from its commit. A Patrol project on static
+  libraries also needs `use_modular_headers!` in `ios/Podfile`.
+- On Swift Package Manager, `FlutterGeneratedPluginSwiftPackage` under
+  **RunnerUITests > General > Frameworks and Libraries**, as Patrol's setup says. Without it the
+  build fails with `Module 'patrol' not found`.
+
+When the build fails in Xcode, the job's log shows the `error:` lines of `xcodebuild`.
+
 ## Versions
 
 `v0` points at the newest `0.y.z` release. No input is removed or renamed behind `v0`, and no
