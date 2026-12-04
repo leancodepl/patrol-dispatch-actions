@@ -60,7 +60,10 @@ runs:
         GITHUB_TOKEN: ${{ github.token }}
         FORCE: ${{ inputs.force }}
         PLATFORM: ${{ inputs.platform }}
+      # Android is the CLI's default, and a CLI older than `--platform` rejects
+      # the flag, so an Android build leaves it out.
       run: |
-        args=(--platform "$PLATFORM")
+        args=()
+        [[ "$PLATFORM" != "android" ]] && args+=(--platform "$PLATFORM")
         [[ "$FORCE" == "true" ]] && args+=(--force)
         patrol-dispatch build ensure "${args[@]}"
