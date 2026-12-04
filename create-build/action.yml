@@ -26,6 +26,12 @@ inputs:
     description: Build even when a kept build already fits the checkout.
     required: false
     default: "false"
+  platform:
+    description: >-
+      The platform to build for: `android` or `ios`. An iOS build needs a macOS
+      runner with Xcode.
+    required: false
+    default: android
 
 runs:
   using: composite
@@ -53,7 +59,8 @@ runs:
       env:
         GITHUB_TOKEN: ${{ github.token }}
         FORCE: ${{ inputs.force }}
+        PLATFORM: ${{ inputs.platform }}
       run: |
-        force=()
-        [[ "$FORCE" == "true" ]] && force=(--force)
-        patrol-dispatch build ensure "${force[@]}"
+        args=(--platform "$PLATFORM")
+        [[ "$FORCE" == "true" ]] && args+=(--force)
+        patrol-dispatch build ensure "${args[@]}"

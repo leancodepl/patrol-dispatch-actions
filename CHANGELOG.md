@@ -6,6 +6,10 @@ Every release of the actions in this repository. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `create-build` takes a `platform` input. `ios` keeps an iOS build from a macOS runner.
+
 ## [0.1.0] - 2026-10-27
 
 ### Added
