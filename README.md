@@ -65,6 +65,17 @@ The iOS build also needs:
 - On Swift Package Manager, `FlutterGeneratedPluginSwiftPackage` under
   **RunnerUITests > General > Frameworks and Libraries**, as Patrol's setup says. Without it the
   build fails with `Module 'patrol' not found`.
+- On Swift Package Manager with plugins that still come from CocoaPods, `RunnerUITests` left out
+  of `ios/Podfile`, on Runner's `Flutter/Debug.xcconfig` and `Flutter/Release.xcconfig`.
+  CocoaPods' `Pods-Runner-RunnerUITests` configurations leave `FLUTTER_ROOT` empty, so the
+  `xcode_backend` phases fail with `/bin/sh: /packages/flutter_tools/bin/xcode_backend.sh: No
+  such file or directory`.
+- On Swift Package Manager with plugins that still come from CocoaPods, `OTHER_LDFLAGS = ""` on
+  `RunnerUITests`. `Flutter/Debug.xcconfig` includes the app's CocoaPods link flags. Without the
+  setting, the test runner links the pods' frameworks without embedding them, and fails to load
+  with `Library not loaded: @rpath/...`.
+- On Swift Package Manager, when linking fails with `ld: framework 'XCTest' not found`,
+  `ENABLE_TESTING_SEARCH_PATHS = YES` on `Runner`. Patrol's package links XCTest into the app.
 
 When the build fails in Xcode, the job's log shows the `error:` lines of `xcodebuild`.
 
