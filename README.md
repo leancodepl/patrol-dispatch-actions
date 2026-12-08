@@ -87,7 +87,7 @@ behavior changes in a way that breaks a workflow. Such a change ships as `v1`.
 To pin a commit instead, write the version beside it. Dependabot then updates both:
 
 ```yaml
-- uses: leancodepl/patrol-dispatch-actions/create-build@<commit sha> # v0.1.0
+- uses: leancodepl/patrol-dispatch-actions/create-build@<commit sha> # v0.1.1
 ```
 
 The action installs the newest Patrol Dispatch CLI from the control plane in every job. A fix to
